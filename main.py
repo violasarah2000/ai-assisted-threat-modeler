@@ -1,11 +1,27 @@
 #!/usr/bin/env python3
+import sys
+import os
+from pathlib import Path
+
+# Load environment variables from .env file
+from dotenv import load_dotenv
+env_path = Path(__file__).parent / ".env"
+load_dotenv(dotenv_path=env_path)
+
 from modeler.parser import extract_components, extract_data_flows
 from modeler.threats import generate_threats
 from modeler.graph import build_graph, save_graph_png
 from modeler.ai import refine_threats_with_ollama
 from modeler.report import generate_html_report, save_html_report
 import json
-import sys
+import logging
+
+# Setup logging
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO"),
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 def main():
     print("AI Threat Modeler v0.3")

@@ -3,3 +3,4 @@ networkx
 rich
 matplotlib
 requests
+python-dotenv
